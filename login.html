@@ -1,0 +1,105 @@
+
+
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Florería</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #ffe4f3;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+    input, button {
+      margin: 10px 0;
+      padding: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 1em;
+    }
+    button {
+      background: #e91e63;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #d81b60;
+    }
+    #msg {
+      color: red;
+      font-size: 0.9em;
+      text-align: center;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <form id="loginForm">
+    <h2>🌸 Iniciar Sesión 🌸</h2>
+    <input type="email" id="email" placeholder="Correo" required />
+    <input type="password" id="password" placeholder="Contraseña" required />
+    <button type="submit">Entrar</button>
+    <p id="msg"></p>
+  </form>
+
+  <script>
+    // URL de tu backend Node.js
+    const API_URL = "http://localhost:3000/api";
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const msg = document.getElementById("msg");
+      msg.innerText = "";
+
+      if (!email || !password) {
+        msg.innerText = "Por favor completa todos los campos";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+
+        if (!res.ok) {
+          // Captura el error devuelto por el backend
+          const errData = await res.json();
+          msg.innerText = errData.message || "Error al iniciar sesión";
+          return;
+        }
+
+        const data = await res.json();
+        localStorage.setItem("token", data.token); // Guardar token
+        msg.style.color = "green";
+        msg.innerText = "✔ Login exitoso, redirigiendo...";
+        setTimeout(() => window.location.href = "admin.html", 1000);
+
+      } catch (err) {
+        console.error("Error de conexión:", err);
+        msg.innerText = "❌ Error de conexión. Asegúrate de que el servidor esté corriendo.";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Administrador</title>
+  <style>
+    body { font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; background:#ffe4f3; }
+    form { background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); width:300px; }
+    input, button { margin:10px 0; padding:10px; width:100%; box-sizing:border-box; }
+    button { background:#e91e63; color:white; border:none; cursor:pointer; border-radius:5px; }
+    #msg { color:green; font-size:0.9em; text-align:center; }
+  </style>
+</head>
+<body>
+  <form id="registerForm">
+    <h2>🌸 Registrar Administrador 🌸</h2>
+    <input type="email" id="email" placeholder="Correo" required />
+    <input type="password" id="password" placeholder="Contraseña" required />
+    <button type="submit">Registrar</button>
+    <p id="msg"></p>
+  </form>
+
+  <script>
+    const API_URL = "http://localhost:3000/api";
+    const msg = document.getElementById("msg");
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        const res = await fetch(`${API_URL}/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (data.message) {
+          msg.innerText = data.message;
+          if (data.message.includes("✅")) {
+            setTimeout(() => window.location.href = "login.html", 2000);
+          }
+        }
+      } catch (err) {
+        msg.style.color = "red";
+        msg.innerText = "❌ Error de conexión";
+      }
+    });
+  </script>
+</body>
+</html>

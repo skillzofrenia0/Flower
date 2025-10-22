@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrador Florería</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: sans-serif; background: #fafafa; text-align: center; padding: 20px; margin: 0; }
+    h1,h2 { color: #333; }
+    input, select, button { margin: 5px; padding: 6px 10px; }
+    #images { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+    .image-card { display:flex; flex-direction:column; align-items:center; background:#fff; padding:10px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); width:180px; }
+    button { cursor:pointer; border:none; border-radius:5px; background:#e91e63; color:white; transition:0.3s; }
+    button:hover { background:#d81b60; }
+  </style>
+</head>
+<body>
+  <h1>🌷 Panel de Administración 🌷</h1>
+  <button id="logoutBtn">Cerrar sesión</button>
+
+  <h2>Subir imagen</h2>
+  <form id="admin-form">
+    <input type="file" id="imagen" accept="image/*" required>
+    <select id="tipo-flor" required>
+      <option value="">Selecciona tipo de flor</option>
+      <option value="rosas">Rosas</option>
+      <option value="orquideas">Orquídeas</option>
+      <option value="ramos">Ramos</option>
+      <option value="arreglos">Arreglos</option>
+    </select>
+    <button type="submit">Subir Imagen</button>
+  </form>
+
+  <h2>Imágenes subidas</h2>
+  <div id="images"></div>
+
+  
+  <script src="Admin.js"></script>
+</body>
+</html>
+
